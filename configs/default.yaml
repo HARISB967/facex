@@ -1,0 +1,74 @@
+# =============================================
+# FaceX - Project Configuration
+# =============================================
+# This YAML config centralizes all hyperparameters,
+# paths, and settings so nothing is hardcoded in scripts.
+
+project:
+  name: "FaceX"
+  version: "0.1.0"
+  description: "Edge-Native Empathic Desktop Agent"
+
+# --- Paths ---
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  checkpoints: "checkpoints"
+  logs: "logs"
+
+# --- Dataset ---
+dataset:
+  name: "fer2013"
+  image_size: 48          # FER-2013 images are 48x48
+  channels: 1             # Grayscale
+  num_classes: 7
+  class_names:
+    - "Angry"
+    - "Disgust"
+    - "Fear"
+    - "Happy"
+    - "Sad"
+    - "Surprise"
+    - "Neutral"
+  train_split: 0.8
+  val_split: 0.2
+
+# --- Model ---
+model:
+  architecture: "custom_cnn"   # Options: "custom_cnn", "mobilenetv2"
+  dropout: 0.4
+  batch_norm: true
+
+# --- Training ---
+training:
+  batch_size: 64
+  epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adam"
+  scheduler: "cosine"
+  early_stopping_patience: 10
+
+# --- Inference ---
+inference:
+  export_format: "onnx"        # Options: "onnx", "tflite"
+  confidence_threshold: 0.35
+  state_smoothing_window: 2    # Seconds of consistent detection before triggering action
+  fps_target: 30
+
+# --- Face Detection ---
+face_detection:
+  method: "haar_cascade"          # Options: "mediapipe", "haar_cascade"
+  min_detection_confidence: 0.5
+
+# --- Action Mapping ---
+# Map emotional states to custom OS shell commands.
+# These will run when the state transitions and stabilizes.
+actions:
+  Happy: ''
+  Sad: ''
+  Angry: ''
+  Fear: ''
+  Surprise: ''
+  Neutral: ''
+

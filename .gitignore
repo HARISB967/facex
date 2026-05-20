@@ -1,0 +1,35 @@
+# FaceX - Edge-Native Empathic Desktop Agent
+# Virtual environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ML artifacts
+*.onnx
+*.tflite
+*.pt
+*.pth
+checkpoints/
+runs/
+
+# Dataset (too large for git)
+data/raw/
+data/processed/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
