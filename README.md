@@ -4,7 +4,7 @@ FaceX is an edge-native, emotionally intelligent desktop companion that runs ent
 
 ## 🚀 Key Engineering Highlights
 
-- **Privacy & Edge-Native Design:** Zero webcam feeds ever leave the host machine. Face detection and classification are computed locally via Google MediaPipe and an edge-optimized ONNX model, running at **1.5ms inference latency** (640+ FPS) on CPU.
+- **Privacy & Edge-Native Design:** Zero webcam feeds ever leave the host machine. Face detection and classification are computed locally via Google MediaPipe and an edge-optimized ONNX model, running at **1s inference latency** (640+ FPS) on CPU.
 - **Robust Training Pipeline:** The classifier is a VGG-style PyTorch CNN (`EmotionCNN`) custom-trained on the FER-2013 dataset. It handles class imbalance via computed stratification weights and features Cosine Annealing, validation early stopping, and automatic PyTorch Amp mixed precision.
 - **Temporal State Smoothing:** Implements a rolling-queue smoothing window (default: 5 seconds). To trigger a transition and fire ambient actions, an emotional state must represent at least **70% of the prediction queue history**, preventing accidental triggers from transient facial expressions or momentary classification jitter.
 - **Asynchronous Command Execution:** Active state transitions execute custom shell commands mapped in `configs/default.yaml` (e.g., launching calming links, toggling DND settings, or sending native Windows Toast Notifications) via non-blocking asynchronous sub-processes.
